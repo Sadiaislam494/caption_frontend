@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Caption Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="animated-bg"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-badge">AI Powered Image Understanding</div>
+      <h1>Image Caption Generator</h1>
+      <p class="subtitle">
+        Generate rich image captions through a premium AI-powered interface connected to your Hugging Face backend.
+      </p>
+    </section>
+
+    <section class="app-shell">
+      <div class="left-panel card">
+        <div class="section-top">
+          <div>
+            <p class="section-label">Upload</p>
+            <h2>Select an image</h2>
+          </div>
+        </div>
+
+        <label for="imageInput" class="upload-box" id="uploadBox">
+          <input type="file" id="imageInput" accept="image/*" hidden />
+
+          <div class="upload-content" id="uploadContent">
+            <div class="upload-icon">↑</div>
+            <h3>Drag and drop or click to upload</h3>
+            <p>PNG, JPG, JPEG supported</p>
+          </div>
+
+          <img id="previewImage" alt="Preview" />
+        </label>
+
+        <div class="action-row">
+          <button class="secondary-btn" id="clearBtn" type="button">Clear</button>
+          <button class="primary-btn" id="generateBtn" type="button">
+            <span id="btnText">Generate Caption</span>
+            <span id="spinner" class="spinner hidden"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="card result-card">
+          <div class="section-top">
+            <div>
+              <p class="section-label">Result</p>
+              <h2>Generated caption</h2>
+            </div>
+            <span class="status-pill" id="statusPill">Idle</span>
+          </div>
+
+          <div class="caption-box">
+            <p id="result">Your caption will appear here.</p>
+          </div>
+
+          <p id="status" class="status-text">Waiting for image upload.</p>
+        </div>
+
+        <div class="card tips-card">
+          <p class="section-label">Tips</p>
+          <h2>Best results</h2>
+          <ul>
+            <li>Use clear images with visible subjects.</li>
+            <li>Outdoor scenes and single-subject photos often work better.</li>
+            <li>This model uses a basic CNN + LSTM approach, so some captions may still be imperfect.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
